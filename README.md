@@ -228,22 +228,4 @@ print(f"Más rápido: {resultado['mas_rapido']}")
 
 Este proyecto es de código abierto y está disponible para uso educativo y de investigación.
 
-## Contribuciones
-
-Las contribuciones son bienvenidas. Por favor:
-1. Fork el proyecto
-2. Crea una rama para tu feature
-3. Commit tus cambios
-4. Push a la rama
-5. Abre un Pull Request
-
-## Soporte
-
-Para preguntas o problemas:
-- Revisar la documentación en el código
-- Verificar los ejemplos incluidos
-- Consultar la literatura sobre Mersenne Twister
-
----
-
 Desarrollado para el aprendizaje y la investigación en generación de números pseudoaleatorios
