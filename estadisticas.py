@@ -22,8 +22,16 @@ class AnalizadorEstadistico:
         Args:
             datos (List[float]): Secuencia de números pseudoaleatorios
         """
-        self.datos = datos
-        self.n = len(datos)
+        # Validar y convertir datos a float
+        datos_validos = []
+        for dato in datos:
+            try:
+                datos_validos.append(float(dato))
+            except (ValueError, TypeError):
+                continue
+        
+        self.datos = datos_validos
+        self.n = len(datos_validos)
     
     def estadisticas_basicas(self) -> Dict[str, float]:
         """

@@ -33,7 +33,7 @@ class GeneradorMersenneApp:
         self.root = tk.Tk()
         self.root.title("Generador Mersenne Twister MT19937")
         self.root.geometry("1200x800")
-        self.root.configure(bg='#f0f0f0')
+        self.root.configure(bg='white')
         
         # Variables de control
         self.semilla_var = tk.StringVar(value="12345")
@@ -61,11 +61,109 @@ class GeneradorMersenneApp:
         style = ttk.Style()
         style.theme_use('clam')
         
-        # Configurar colores
-        style.configure('TLabel', background='#f0f0f0', font=('Arial', 10))
-        style.configure('TButton', font=('Arial', 10, 'bold'))
-        style.configure('TEntry', font=('Arial', 10))
-        style.configure('TFrame', background='#f0f0f0')
+        # Colores principales basados en la interfaz de referencia
+        self.colores = {
+            'azul_principal': '#4A90E2',      # Azul brillante para cabeceras
+            'verde_principal': '#7ED321',     # Verde brillante para información
+            'amarillo_principal': '#F5A623',   # Amarillo para limpiar
+            'gris_oscuro': '#4A4A4A',         # Gris oscuro para texto
+            'gris_claro': '#9B9B9B',          # Gris claro para texto secundario
+            'blanco': '#FFFFFF',              # Blanco puro
+            'fondo_gris': '#F8F8F8'           # Fondo gris muy claro
+        }
+        
+        # Configurar estilos de botones
+        style.configure('Azul.TButton', 
+                       background=self.colores['azul_principal'],
+                       foreground='white',
+                       font=('Segoe UI', 10, 'bold'),
+                       borderwidth=0,
+                       focuscolor='none',
+                       padding=(15, 8))
+        
+        style.configure('Verde.TButton', 
+                       background=self.colores['verde_principal'],
+                       foreground='white',
+                       font=('Segoe UI', 10, 'bold'),
+                       borderwidth=0,
+                       focuscolor='none',
+                       padding=(15, 8))
+        
+        style.configure('Amarillo.TButton', 
+                       background=self.colores['amarillo_principal'],
+                       foreground='white',
+                       font=('Segoe UI', 10, 'bold'),
+                       borderwidth=0,
+                       focuscolor='none',
+                       padding=(15, 8))
+        
+        style.configure('Gris.TButton', 
+                       background=self.colores['gris_oscuro'],
+                       foreground='white',
+                       font=('Segoe UI', 10, 'bold'),
+                       borderwidth=0,
+                       focuscolor='none',
+                       padding=(15, 8))
+        
+        # Configurar otros elementos
+        style.configure('TLabel', 
+                       background='white', 
+                       foreground=self.colores['gris_oscuro'],
+                       font=('Segoe UI', 10))
+        
+        style.configure('TEntry', 
+                       font=('Segoe UI', 10),
+                       fieldbackground='white',
+                       borderwidth=1,
+                       relief='solid')
+        
+        style.configure('TFrame', background='white')
+        
+        # Configurar Checkbutton
+        style.configure('TCheckbutton',
+                       background='white',
+                       foreground=self.colores['gris_oscuro'],
+                       font=('Segoe UI', 10),
+                       focuscolor='none')
+        
+        style.map('TCheckbutton',
+                 background=[('active', 'white'),
+                           ('selected', 'white')])
+        
+        # Configurar LabelFrame con colores de cabecera
+        style.configure('CabeceraAzul.TLabelframe', 
+                       background='white',
+                       borderwidth=2,
+                       relief='solid',
+                       bordercolor='#CCCCCC')
+        
+        style.configure('CabeceraAzul.TLabelframe.Label',
+                       background='white',
+                       foreground=self.colores['gris_oscuro'],
+                       font=('Segoe UI', 12, 'bold'),
+                       padding=(15, 8))
+        
+        style.configure('CabeceraVerde.TLabelframe', 
+                       background='white',
+                       borderwidth=2,
+                       relief='solid',
+                       bordercolor='#CCCCCC')
+        
+        style.configure('CabeceraVerde.TLabelframe.Label',
+                       background='white',
+                       foreground=self.colores['gris_oscuro'],
+                       font=('Segoe UI', 12, 'bold'),
+                       padding=(15, 8))
+        
+        # Configurar efectos hover para botones
+        style.map('Azul.TButton',
+                 background=[('active', '#3A7BD5')])
+        style.map('Verde.TButton',
+                 background=[('active', '#6BC41A')])
+        style.map('Amarillo.TButton',
+                 background=[('active', '#E6960A')])
+        style.map('Gris.TButton',
+                 background=[('active', '#3A3A3A')])
     
     def crear_interfaz(self):
         """
@@ -83,7 +181,7 @@ class GeneradorMersenneApp:
         
         # Título
         titulo = ttk.Label(main_frame, text="Generador Mersenne Twister MT19937", 
-                          font=('Arial', 16, 'bold'))
+                          font=('Segoe UI', 18, 'bold'))
         titulo.grid(row=0, column=0, columnspan=3, pady=(0, 20))
         
         # Panel de controles
@@ -100,7 +198,7 @@ class GeneradorMersenneApp:
         Crea el panel de controles de entrada
         """
         # Frame de controles
-        controles_frame = ttk.LabelFrame(parent, text="Parámetros de Generación", padding="10")
+        controles_frame = ttk.LabelFrame(parent, text="Parámetros de Generación", padding="10", style='CabeceraAzul.TLabelframe')
         controles_frame.grid(row=1, column=0, columnspan=3, sticky=(tk.W, tk.E), pady=(0, 10))
         
         # Semilla inicial
@@ -123,19 +221,19 @@ class GeneradorMersenneApp:
         botones_frame = ttk.Frame(controles_frame)
         botones_frame.grid(row=2, column=0, columnspan=3, pady=(20, 0))
         
-        ttk.Button(botones_frame, text="Generar", command=self.generar_numeros).pack(side=tk.LEFT, padx=(0, 10))
-        ttk.Button(botones_frame, text="Limpiar", command=self.limpiar_resultados).pack(side=tk.LEFT, padx=(0, 10))
-        ttk.Button(botones_frame, text="Ejemplo", command=self.cargar_ejemplo).pack(side=tk.LEFT, padx=(0, 10))
-        ttk.Button(botones_frame, text="Comparar", command=self.comparar_algoritmos).pack(side=tk.LEFT, padx=(0, 10))
-        ttk.Button(botones_frame, text="Estadísticas", command=self.mostrar_estadisticas).pack(side=tk.LEFT, padx=(0, 10))
-        ttk.Button(botones_frame, text="Gráficos", command=self.mostrar_graficos).pack(side=tk.LEFT)
+        ttk.Button(botones_frame, text="Generar", command=self.generar_numeros, style='Azul.TButton').pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Button(botones_frame, text="Limpiar", command=self.limpiar_resultados, style='Amarillo.TButton').pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Button(botones_frame, text="Ejemplo", command=self.cargar_ejemplo, style='Verde.TButton').pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Button(botones_frame, text="Comparar", command=self.comparar_algoritmos, style='Azul.TButton').pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Button(botones_frame, text="Estadísticas", command=self.mostrar_estadisticas, style='Verde.TButton').pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Button(botones_frame, text="Gráficos", command=self.mostrar_graficos, style='Azul.TButton').pack(side=tk.LEFT)
     
     def crear_panel_resultados(self, parent):
         """
         Crea el panel de resultados con tabla
         """
         # Frame de resultados
-        resultados_frame = ttk.LabelFrame(parent, text="Resultados", padding="10")
+        resultados_frame = ttk.LabelFrame(parent, text="Resultados", padding="10", style='CabeceraAzul.TLabelframe')
         resultados_frame.grid(row=2, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), padx=(0, 10))
         resultados_frame.columnconfigure(0, weight=1)
         resultados_frame.rowconfigure(1, weight=1)
@@ -165,15 +263,15 @@ class GeneradorMersenneApp:
         export_frame = ttk.Frame(resultados_frame)
         export_frame.grid(row=2, column=0, columnspan=2, pady=(10, 0))
         
-        ttk.Button(export_frame, text="Exportar CSV", command=self.exportar_csv).pack(side=tk.LEFT, padx=(0, 10))
-        ttk.Button(export_frame, text="Copiar al Portapapeles", command=self.copiar_resultados).pack(side=tk.LEFT)
+        ttk.Button(export_frame, text="Exportar CSV", command=self.exportar_csv, style='Verde.TButton').pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Button(export_frame, text="Copiar al Portapapeles", command=self.copiar_resultados, style='Azul.TButton').pack(side=tk.LEFT)
     
     def crear_panel_informacion(self, parent):
         """
         Crea el panel de información y estadísticas
         """
         # Frame de información
-        info_frame = ttk.LabelFrame(parent, text="Información del Algoritmo", padding="10")
+        info_frame = ttk.LabelFrame(parent, text="Información del Algoritmo", padding="10", style='CabeceraVerde.TLabelframe')
         info_frame.grid(row=2, column=2, sticky=(tk.W, tk.E, tk.N, tk.S))
         info_frame.columnconfigure(0, weight=1)
         info_frame.rowconfigure(1, weight=1)
@@ -530,6 +628,18 @@ INTERPRETACIÓN
             return
         
         try:
+            # Validar y convertir datos a float
+            datos_validos = []
+            for dato in self.datos_actuales:
+                try:
+                    datos_validos.append(float(dato))
+                except (ValueError, TypeError):
+                    continue
+            
+            if not datos_validos:
+                messagebox.showerror("Error", "No hay datos válidos para generar gráficos")
+                return
+            
             # Crear ventana de gráficos
             graphs_window = tk.Toplevel(self.root)
             graphs_window.title("Visualizaciones y Gráficos")
@@ -552,7 +662,7 @@ INTERPRETACIÓN
             notebook.add(frame1, text="Distribución")
             
             fig1 = self.visualizador.histograma_distribucion(
-                self.datos_actuales, "Distribución de Frecuencias - Mersenne Twister"
+                datos_validos, "Distribución de Frecuencias - Mersenne Twister"
             )
             canvas1 = FigureCanvasTkAgg(fig1, frame1)
             canvas1.draw()
@@ -563,7 +673,7 @@ INTERPRETACIÓN
             notebook.add(frame2, text="Correlación Serial")
             
             fig2 = self.visualizador.scatter_correlacion_serial(
-                self.datos_actuales, "Correlación Serial - Mersenne Twister"
+                datos_validos, "Correlación Serial - Mersenne Twister"
             )
             canvas2 = FigureCanvasTkAgg(fig2, frame2)
             canvas2.draw()
@@ -573,7 +683,7 @@ INTERPRETACIÓN
             frame3 = ttk.Frame(notebook)
             notebook.add(frame3, text="Secuencia")
             
-            datos_secuencia = self.datos_actuales[:500]  # Solo primeros 500
+            datos_secuencia = datos_validos[:500]  # Solo primeros 500
             fig3 = self.visualizador.grafico_secuencia(
                 datos_secuencia, "Secuencia de Números - Mersenne Twister"
             )
@@ -586,7 +696,7 @@ INTERPRETACIÓN
             notebook.add(frame4, text="Pruebas Estadísticas")
             
             fig4 = self.visualizador.grafico_pruebas_estadisticas(
-                self.datos_actuales, "Pruebas Estadísticas - Mersenne Twister"
+                datos_validos, "Pruebas Estadísticas - Mersenne Twister"
             )
             canvas4 = FigureCanvasTkAgg(fig4, frame4)
             canvas4.draw()

@@ -17,14 +17,18 @@ class Visualizador:
     Clase para crear visualizaciones de números pseudoaleatorios
     """
     
-    def __init__(self, estilo: str = 'seaborn-v0_8'):
+    def __init__(self, estilo: str = 'default'):
         """
         Inicializa el visualizador
         
         Args:
             estilo (str): Estilo de matplotlib a usar
         """
-        plt.style.use(estilo)
+        try:
+            plt.style.use(estilo)
+        except:
+            # Si el estilo no está disponible, usar default
+            plt.style.use('default')
         self.fig_size = (12, 8)
     
     def histograma_distribucion(self, datos: List[float], titulo: str = "Distribución de Frecuencias", 
@@ -82,6 +86,12 @@ class Visualizador:
             plt.Figure: Figura del scatter plot
         """
         fig, ax = plt.subplots(figsize=self.fig_size)
+        
+        # Validar lag
+        try:
+            lag = int(lag)
+        except (ValueError, TypeError):
+            lag = 1
         
         if len(datos) <= lag:
             ax.text(0.5, 0.5, 'Datos insuficientes para el lag especificado', 
