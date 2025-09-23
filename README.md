@@ -30,7 +30,7 @@ Un programa completo en Python para generar números pseudoaleatorios utilizando
 ## Estructura del Proyecto
 
 ```
-mersenne-twister-generator/
+generador-aleatorios-Mersenne/
 ├── main.py              # Interfaz gráfica principal
 ├── mersenne_twister.py  # Implementación del algoritmo MT19937
 ├── estadisticas.py      # Módulo de análisis estadístico
@@ -49,8 +49,9 @@ mersenne-twister-generator/
 
 ### Instalación
 ```bash
-# Clonar o descargar el proyecto
-cd mersenne-twister-generator
+# Clonar el repositorio
+git clone https://github.com/OscarLP1/generador-aleatorios-Mersenne.git
+cd generador-aleatorios-Mersenne
 
 # Instalar dependencias
 pip install -r requirements.txt
