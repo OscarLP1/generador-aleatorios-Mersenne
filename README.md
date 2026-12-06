@@ -1,231 +1,122 @@
-# Generador de Números Pseudoaleatorios - Mersenne Twister MT19937
+# Generador de números pseudoaleatorios MT19937
 
-Un programa completo en Python para generar números pseudoaleatorios utilizando el algoritmo Mersenne Twister MT19937, con interfaz gráfica moderna, análisis estadístico avanzado y visualizaciones.
+Aplicación educativa en Python para generar secuencias con una implementación de Mersenne Twister MT19937, explorar pruebas estadísticas y comparar varios generadores desde una interfaz de escritorio.
 
-## Características Principales
+## Vista general
 
-- Algoritmo Mersenne Twister MT19937 - Implementación completa y fiel al estándar
-- Interfaz gráfica moderna - Desarrollada con tkinter y componentes ttk
-- Análisis estadístico completo - Pruebas de calidad estadística avanzadas
-- Visualizaciones interactivas - Gráficos con matplotlib para análisis visual
-- Comparación de algoritmos - Compara con otros métodos de generación
-- Exportación de datos - Guarda resultados en formato CSV
+La aplicación conecta la interfaz Tkinter con el generador, el analizador estadístico y los módulos de comparación y gráficos:
 
-## Algoritmo Mersenne Twister
-
-### Características Técnicas
-- Período: 2^19937 - 1 (aproximadamente 4.3 × 10^6001)
-- Estado interno: 624 números de 32 bits (2.5 KB)
-- Calidad: Excelente distribución estadística
-- Velocidad: Alta eficiencia computacional
-- Desarrollado por: Makoto Matsumoto y Takuji Nishimura (1997)
-
-### Parámetros del Algoritmo
-- w: 32 (tamaño de palabra)
-- n: 624 (grado de recurrencia)
-- m: 397 (punto medio)
-- r: 31 (separación de bits)
-- a: 0x9908B0DF (coeficiente de la matriz)
-
-## Estructura del Proyecto
-
-```
-generador-aleatorios-Mersenne/
-├── main.py              # Interfaz gráfica principal
-├── mersenne_twister.py  # Implementación del algoritmo MT19937
-├── estadisticas.py      # Módulo de análisis estadístico
-├── comparador.py         # Comparación con otros algoritmos
-├── visualizador.py      # Gráficos y visualizaciones
-├── requirements.txt     # Dependencias del proyecto
-├── README.md           # Documentación del proyecto
-└── .gitignore          # Archivos excluidos del control de versiones
+```mermaid
+flowchart LR
+    U[Usuario] --> UI[Interfaz Tkinter<br/>main.py]
+    UI --> MT[Generador MT19937<br/>mersenne_twister.py]
+    UI --> ST[Análisis estadístico<br/>estadisticas.py]
+    UI --> CO[Comparación de generadores<br/>comparador.py]
+    UI --> VI[Visualizaciones<br/>visualizador.py]
+    CO --> MT
+    CO --> ST
+    VI --> ST
+    VI --> CO
 ```
 
-## Instalación y Uso
+> **Captura de la aplicación:** añade una imagen real de la interfaz en `docs/assets/interfaz.png` y enlázala aquí cuando esté disponible.
 
-### Requisitos
-- Python 3.7 o superior
-- Las dependencias listadas en requirements.txt
+## Funcionalidades
 
-### Instalación
-```bash
-# Clonar el repositorio
-git clone https://github.com/OscarLP1/generador-aleatorios-Mersenne.git
-cd generador-aleatorios-Mersenne
+- Genera números pseudoaleatorios normalizados en el intervalo `[0, 1)` con una semilla indicada o una semilla basada en el reloj del sistema.
+- Muestra índices, valores generados y valores normalizados en una tabla.
+- Exporta los resultados a CSV o los copia al portapapeles.
+- Calcula estadísticas descriptivas y ejecuta pruebas de chi-cuadrado, correlación serial, rachas y Kolmogorov-Smirnov.
+- Compara MT19937, los generadores congruenciales multiplicativo y lineal, y `random` de Python.
+- Presenta histogramas, gráficos de secuencia, correlación y resúmenes visuales de las pruebas.
 
-# Instalar dependencias
-pip install -r requirements.txt
-```
+## Tecnologías
 
-### Ejecución
-```bash
+- Python 3
+- Tkinter y ttk para la interfaz de escritorio
+- NumPy y SciPy para análisis numérico y estadístico
+- Matplotlib para gráficos
+
+## Requisitos
+
+- Python 3.7 o posterior.
+- Tkinter disponible en la instalación de Python. En algunas distribuciones de Linux se instala como paquete del sistema aparte.
+- Las dependencias de `requirements.txt`.
+
+## Instalación y ejecución
+
+Desde la carpeta del proyecto, crea y activa un entorno virtual e instala las dependencias:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Interfaz Gráfica
+En Linux o macOS:
 
-### Panel de Controles
-- Semilla inicial: Ingrese un número entero o use semilla aleatoria del sistema
-- Cantidad de números: Especifique cuántos números generar
-- Botones de control:
-  - Generar: Ejecuta el algoritmo Mersenne Twister
-  - Limpiar: Borra todos los resultados
-  - Ejemplo: Carga configuración de ejemplo
-  - Comparar: Compara con otros algoritmos
-  - Estadísticas: Muestra análisis estadístico detallado
-  - Gráficos: Abre visualizaciones interactivas
-
-### Panel de Resultados
-- Tabla de datos: Muestra índice, valor generado (Xi) y valor normalizado (ri)
-- Exportación: Guarda resultados en CSV o copia al portapapeles
-- Límite de visualización: Muestra hasta 1000 resultados en la tabla
-
-### Panel de Información
-- Información del algoritmo: Detalles técnicos del Mersenne Twister
-- Estadísticas en tiempo real: Actualizadas después de cada generación
-- Estado del generador: Información sobre el estado interno
-
-## Análisis Estadístico
-
-### Pruebas Implementadas
-1. Chi-cuadrado: Prueba de uniformidad en intervalos
-2. Correlación serial: Detecta dependencias entre números consecutivos
-3. Prueba de runs: Analiza patrones en la secuencia
-4. Kolmogorov-Smirnov: Prueba de uniformidad continua
-
-### Métricas de Calidad
-- Puntuación general: Porcentaje de pruebas pasadas
-- Nivel de calidad: Excelente, Buena, Aceptable, o Deficiente
-- Estadísticas básicas: Promedio, varianza, desviación estándar, etc.
-
-## Visualizaciones
-
-### Gráficos Disponibles
-1. Histograma de distribución: Muestra frecuencia de valores en intervalos
-2. Scatter plot de correlación: Analiza dependencias seriales
-3. Gráfico de secuencia: Muestra la secuencia de números generados
-4. Gráfico de pruebas estadísticas: Resumen visual de todas las pruebas
-
-### Características de Visualización
-- Interfaz con pestañas: Organiza múltiples gráficos
-- Gráficos interactivos: Zoom, pan y herramientas de matplotlib
-- Colores informativos: Verde para buenos resultados, rojo para problemas
-- Líneas de referencia: Muestran valores esperados teóricamente
-
-## Comparación de Algoritmos
-
-### Algoritmos Incluidos
-1. Mersenne Twister MT19937: El algoritmo principal
-2. Congruencial Multiplicativo: Para comparación histórica
-3. Congruencial Lineal: Método clásico
-4. Python Random: Generador nativo de Python
-
-### Métricas de Comparación
-- Calidad estadística: Puntuación en pruebas estadísticas
-- Velocidad de generación: Números generados por segundo
-- Tiempo de ejecución: Tiempo total para generar la secuencia
-- Análisis detallado: Comparación lado a lado
-
-## Funcionalidades Avanzadas
-
-### Exportación de Datos
-- Formato CSV: Compatible con Excel y otros programas
-- Copiar al portapapeles: Para pegar en otros documentos
-- Formato estructurado: Incluye índice, valor generado y normalizado
-
-### Manejo de Errores
-- Validación de entrada: Verifica parámetros antes de ejecutar
-- Mensajes informativos: Explica errores y sugiere soluciones
-- Confirmaciones: Pregunta antes de operaciones que pueden tomar tiempo
-
-### Optimizaciones
-- Generación en hilos: No bloquea la interfaz durante generación
-- Límites de visualización: Evita problemas de memoria con grandes secuencias
-- Caché de resultados: Mantiene datos para análisis posteriores
-
-## Ejemplos de Uso
-
-### Ejemplo Básico
-```python
-from mersenne_twister import MersenneTwister
-
-# Crear generador con semilla
-mt = MersenneTwister(12345)
-
-# Generar números
-for i in range(10):
-    print(f"Número {i+1}: {mt.random():.6f}")
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
 ```
 
-### Análisis Estadístico
+En la aplicación, escribe una semilla y la cantidad de valores, o activa la opción de semilla aleatoria; luego elige **Generar**, **Estadísticas**, **Comparar** o **Gráficos**. También puedes usar **Exportar CSV** y **Copiar al Portapapeles** después de generar una secuencia.
+
+## Módulos
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `main.py` | Interfaz Tkinter, generación en un hilo de trabajo, presentación y exportación de resultados. |
+| `mersenne_twister.py` | Implementación MT19937, generación de valores y función `generar_secuencia(seed, cantidad)`. |
+| `estadisticas.py` | Estadísticas descriptivas y pruebas de uniformidad e independencia. |
+| `comparador.py` | Generadores congruenciales, `random` de Python y comparación de calidad y rendimiento. |
+| `visualizador.py` | Gráficos de distribución, secuencia, correlación y resultados estadísticos. |
+| `requirements.txt` | Dependencias de Python. |
+
+## Uso desde Python
+
+El generador también puede usarse sin abrir la interfaz:
+
+```python
+from mersenne_twister import generar_secuencia
+
+valores = generar_secuencia(seed=12345, cantidad=10)
+print(valores)
+```
+
+Para analizar una secuencia:
+
 ```python
 from estadisticas import AnalizadorEstadistico
 from mersenne_twister import generar_secuencia
 
-# Generar datos
-datos = generar_secuencia(12345, 1000)
-
-# Analizar
-analizador = AnalizadorEstadistico(datos)
-calidad = analizador.evaluar_calidad()
-
-print(f"Calidad: {calidad['nivel']} ({calidad['puntuacion']:.1f}%)")
+valores = generar_secuencia(seed=12345, cantidad=1000)
+resultado = AnalizadorEstadistico(valores).evaluar_calidad()
+print(resultado["nivel"], resultado["puntuacion"])
 ```
 
-### Comparación de Algoritmos
-```python
-from comparador import ComparadorAlgoritmos
+## Configuración y entorno
 
-comparador = ComparadorAlgoritmos()
-resultado = comparador.comparar_todos(12345, 1000)
+El proyecto no requiere archivo `.env` ni variables de entorno. La semilla y la cantidad de valores se ingresan en la interfaz o se pasan a las funciones Python.
 
-print(f"Mejor calidad: {resultado['mejor_calidad']}")
-print(f"Más rápido: {resultado['mas_rapido']}")
+## Pruebas y ejemplos de módulos
+
+No hay una suite de pruebas automatizada configurada en el repositorio. Los módulos incluyen ejemplos ejecutables para inspección manual:
+
+```powershell
+python mersenne_twister.py
+python estadisticas.py
+python comparador.py
+python visualizador.py
 ```
 
-## Pruebas de Calidad
+## Seguridad y uso
 
-### Interpretación de Resultados
-- 90-100%: Excelente calidad, pasa todas las pruebas
-- 75-89%: Buena calidad, pasa la mayoría de pruebas
-- 50-74%: Calidad aceptable, pasa algunas pruebas
-- 0-49%: Calidad deficiente, no cumple estándares
-
-### Pruebas Específicas
-- Chi-cuadrado: Debe estar por debajo del valor crítico
-- Correlación serial: Debe ser cercana a 0 (independencia)
-- Runs: Número de rachas debe estar cerca del esperado
-- K-S: Estadístico debe estar por debajo del valor crítico
-
-## Aspectos Educativos
-
-### Conceptos Cubiertos
-- Algoritmos de generación pseudoaleatoria: Teoría y práctica
-- Análisis estadístico: Pruebas de calidad y uniformidad
-- Visualización de datos: Gráficos informativos y análisis visual
-- Comparación de métodos: Evaluación objetiva de algoritmos
-
-### Aplicaciones Prácticas
-- Simulaciones Monte Carlo: Generación de números para simulaciones
-- Criptografía: Generación de claves y números aleatorios seguros
-- Juegos: Generación de eventos aleatorios en videojuegos
-- Investigación: Análisis estadístico de generadores
-
-## Solución de Problemas
-
-### Problemas Comunes
-1. Error de dependencias: Instalar requirements.txt
-2. Memoria insuficiente: Reducir cantidad de números generados
-3. Gráficos no se muestran: Verificar instalación de matplotlib
-4. Interfaz lenta: Usar cantidades menores para pruebas
-
-### Rendimiento
-- Hasta 10,000 números: Generación instantánea
-- 10,000-100,000 números: Generación rápida (< 1 segundo)
-- Más de 100,000 números: Puede requerir confirmación del usuario
+MT19937 es un generador pseudoaleatorio de propósito general y **no es criptográficamente seguro**. No lo uses para contraseñas, claves, tokens ni otros datos de seguridad. Las puntuaciones de las pruebas incluidas son herramientas educativas y no constituyen una certificación estadística del generador.
 
 ## Licencia
 
-Este proyecto es de código abierto y está disponible para uso educativo y de investigación.
-
-Desarrollado para el aprendizaje y la investigación en generación de números pseudoaleatorios
+No se especifica una licencia en el repositorio. Consulta al autor antes de redistribuir el proyecto.
